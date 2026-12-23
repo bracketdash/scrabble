@@ -75,7 +75,7 @@
 
   /* ---------- words ---------- */
 
-  /** A word list from flat tries (Playset's words.trie), with words left out. */
+  /** A word list from flat tries (AnnaGram.trie), with words left out. */
   function dictionary(tries, deny = []) {
     const no = new Set(deny);
     return { tries, no, has: (word) => !no.has(word) && tries.some((t) => t.has(word)) };

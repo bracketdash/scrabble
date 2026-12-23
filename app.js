@@ -1,7 +1,7 @@
 /* Scrabble Helper: the page. The rules, the scoring and the search live in scrabble.js. */
 (() => {
   "use strict";
-  const S = window.Scrabble, Words = Playset.words;
+  const S = window.Scrabble, Words = AnnaGram;
   const STORAGE_KEY = "scrabble", LIST_KEY = "scrabble-list";
   const OWN = "scrabble-own", ALLOWED = "scrabble-allowed";
   const HISTORY_LIMIT = 200, PAGE = 12;
