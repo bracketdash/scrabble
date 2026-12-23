@@ -51,6 +51,9 @@ section("two blanks", () => {
 
 section("your own changes", () => {
   const d = S.dictionary([W.compileTrie(W.encodeTrie(["cat", "zzz"]))], ["cat"]);
+  const polite = S.dictionary(dict.tries, [], W.isRude);
+  const said = S.plays(S.EMPTY, "shitopt", polite).map((m) => m.word);
+  check("a rude word is good, but never suggested", polite.has("shit") && said.includes("this") && !said.some(W.isRude));
   eq("a word left out isn't played", S.plays(S.EMPTY, "catzzz", d).every((m) => m.word === "zzz"), true);
 });
 done();

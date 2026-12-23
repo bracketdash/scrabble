@@ -75,10 +75,13 @@
 
   /* ---------- words ---------- */
 
-  /** A word list from flat tries (AnnaGram.trie), with words left out. */
-  function dictionary(tries, deny = []) {
+  /**
+   * A word list from flat tries (AnnaGram.trie), with words left out (`deny`). Words that `quiet`
+   * says yes to are good when they're on the board, but never suggested.
+   */
+  function dictionary(tries, deny = [], quiet = () => false) {
     const no = new Set(deny);
-    return { tries, no, has: (word) => !no.has(word) && tries.some((t) => t.has(word)) };
+    return { tries, no, quiet, has: (word) => !no.has(word) && tries.some((t) => t.has(word)) };
   }
 
   /** The whole run of tiles through square i, across (step 1) or down (step 15): { at, word } with its letters as they lie. */
@@ -194,7 +197,7 @@
 
         const record = (pos, total, times, extra) => {
           const word = sofar.slice(start, pos).join("");
-          if (word.length < 2 || dict.no.has(word)) return;
+          if (word.length < 2 || dict.no.has(word) || dict.quiet(word)) return;
           const score = total * times + extra + (put.length >= RACK ? ALL_SEVEN : 0);
           // One tile can make a word both ways: that's one play, not two.
           const key = put.length === 1 ? `${put[0]}${A[sofarCode(put[0])]}` : `${step},${base + start * step},${word}`;

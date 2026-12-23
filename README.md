@@ -21,7 +21,7 @@ It doesn't look at what your play opens up for the next player, or guess what th
 
 The official Scrabble word lists aren't included, because they're copyrighted: NASPA's list (used in the United States and Canada) and Collins Scrabble Words (used in most other places) belong to their publishers, and can't be passed on without permission. If you have your own copy, you can load it into the page (see below).
 
-Instead, the page uses ENABLE, a public domain list of about 173,000 words made for word games, plus some newer words it's missing, such as QI, ZA and EMOJI. That's close to the official lists, but not the same, so check a word you're not sure of.
+Instead, the page uses ENABLE, a public domain list of about 173,000 words made for word games, plus some newer words it's missing, such as QI, ZA and EMOJI. That's close to the official lists, but not the same, so check a word you're not sure of. Rude words are never suggested, but the page accepts one that's played.
 
 Under **Check or change words** you can:
 

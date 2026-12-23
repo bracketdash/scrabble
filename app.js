@@ -60,7 +60,7 @@
       Words.add(ALLOWED, extra);
       tries.push(Words.trie(ALLOWED));
     }
-    dict = S.dictionary(tries, deny);
+    dict = S.dictionary(tries, deny, Words.isRude); // swearing and slurs (undefined, so nothing, in an AnnaGram from before isRude)
   }
 
   /** Allow a word, or leave it out. Either way the other choice is undone. */
