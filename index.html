@@ -58,7 +58,7 @@
           </div>
           <p class="ps-hint note" id="rack-note"></p>
           <div class="board" id="board" role="group" aria-label="Board"></div>
-          <div class="tools">
+          <div class="ps-row">
             <button type="button" id="direction"></button>
             <button type="button" id="blank">Blank</button>
             <button type="button" id="undo">Undo</button>
@@ -66,7 +66,7 @@
           </div>
           <div class="added" id="added" hidden>
             <p id="added-text" aria-live="polite"></p>
-            <div class="tools">
+            <div class="ps-row">
               <button type="button" id="mine">I played it</button>
               <button type="button" id="theirs">Someone else did</button>
               <button type="button" class="ps-btn--quiet" id="take-back">Take it back</button>
@@ -105,7 +105,7 @@
             <h2 class="ps-label list-title">Word list</h2>
             <p class="ps-hint" id="list-name"></p>
             <p class="ps-hint">Have the official list as a text file, one word per line? Use it here. It stays in this browser and isn't sent anywhere.</p>
-            <div class="tools list-tools">
+            <div class="ps-row ps-row--start">
               <button type="button" id="load">Use my own list</button>
               <button type="button" class="ps-btn--quiet" id="usual" hidden>Go back to the usual list</button>
               <input type="file" id="file" accept=".txt,.csv,text/plain" hidden />

@@ -171,14 +171,6 @@
 
 /* ---------- under the board ---------- */
 
-.tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ps-space-2);
-  justify-content: center;
-  margin-top: var(--ps-space-3);
-}
-
 .added {
   background: var(--ps-surface-2);
   border-radius: var(--ps-radius);
@@ -320,7 +312,6 @@
 #verdict { min-height: 1.5em; }
 
 .list-title { margin: var(--ps-space-4) var(--ps-space-4) 0; }
-.list-tools { justify-content: flex-start; }
 
 @media (min-width: 960px) {
   .results { margin-top: 0; }
