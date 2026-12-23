@@ -179,7 +179,10 @@
         for (let k = i + over, p = pos; p < N - 1 && letters[k] >= 0; k += over, p++) { after += A[letters[k]]; total += points[k]; }
         if (!before && !after) continue;
         let mask = 0;
-        for (let l = 0; l < 26; l++) if (dict.has(before + A[l] + after)) mask |= 1 << l;
+        for (let l = 0; l < 26; l++) {
+          const word = before + A[l] + after;
+          if (dict.has(word) && !dict.quiet(word)) mask |= 1 << l;
+        }
         allowed[i] = mask;
         crossed[i] = total;
       }

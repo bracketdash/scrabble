@@ -54,6 +54,8 @@ section("your own changes", () => {
   const polite = S.dictionary(dict.tries, [], W.isRude);
   const said = S.plays(S.EMPTY, "shitopt", polite).map((m) => m.word);
   check("a rude word is good, but never suggested", polite.has("shit") && said.includes("this") && !said.some(W.isRude));
+  const across = S.plays(lay(S.EMPTY, "hit", "H8", 1), "stoneer", polite).flatMap((m) => S.readPlay(lay(S.EMPTY, "hit", "H8", 1), m.tiles).words);
+  check("nor made across another word", across.includes("hit") === false && across.length > 100 && !across.some(W.isRude), across.filter(W.isRude).slice(0, 3).join());
   eq("a word left out isn't played", S.plays(S.EMPTY, "catzzz", d).every((m) => m.word === "zzz"), true);
 });
 done();

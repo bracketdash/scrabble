@@ -168,8 +168,8 @@
     for (const ch of letters) {
       // Typing a whole word runs through the tiles already there.
       if (board[at].toLowerCase() !== ch.toLowerCase()) {
+        if (board[at] === ".") added.add(at); // changing a tile from before only corrects it
         board = S.place(board, [[at, ch]]);
-        added.add(at);
       }
       const next = along(at, 1);
       if (next === at) break;

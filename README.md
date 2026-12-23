@@ -13,7 +13,7 @@ When someone plays a word, type it in to see what it scores, then press **Someon
 
 ## Best overall, or most points
 
-**Most points** puts the highest score first. **Best overall** also counts the tiles you'd keep: an S or a blank is worth holding on to, and a Q or a pile of vowels isn't. Once the bag is empty, it counts the points you'd get for going out instead. In 360 made-up games between the two, best overall won 222, by about 28 points a game on average.
+**Most points** puts the highest score first. **Best overall** also counts the tiles you'd keep: an S or a blank is worth holding on to, and a Q or a pile of vowels isn't. Once the bag is empty, it counts the points you'd get for going out instead. (It takes seven tiles to be on the other rack, as in a game for two. With more players, the bag runs out a little sooner than it thinks.) In 360 made-up games between the two, best overall won 222, by about 28 points a game on average.
 
 It doesn't look at what your play opens up for the next player, or guess what they hold.
 
