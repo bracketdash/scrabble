@@ -1,0 +1,334 @@
+/* Scrabble Helper: only what's particular to this app.
+   The frame, controls and colors come from Playset (playset.css). */
+
+.ps-panes { --ps-pane-1: 600px; }
+
+/* ---------- the rack ---------- */
+
+.rack {
+  align-items: center;
+  display: flex;
+  gap: var(--ps-space-2);
+}
+
+.rack label { flex: none; }
+
+#rack {
+  flex: 1;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  min-width: 0;
+  text-transform: uppercase;
+}
+
+.rack button { flex: none; }
+
+.note { margin: var(--ps-space-2) 0 var(--ps-space-3); }
+.note:empty { margin: 0 0 var(--ps-space-3); }
+
+/* ---------- the board ----------
+   Sized by its own width (cqw), so it fits a phone and grows on a desktop. */
+
+.board {
+  --tile: #f1dcae;
+  --tile-ink: #2b2118;
+  --blank-ink: #a3262a;
+  container-type: inline-size;
+  display: grid;
+  gap: 1px;
+  grid-template-columns: 14px repeat(15, minmax(0, 1fr));
+  touch-action: manipulation;
+}
+
+.board .edge {
+  align-items: center;
+  color: var(--ps-muted);
+  display: flex;
+  font-size: 10px;
+  justify-content: center;
+  line-height: 1.4;
+}
+
+.sq {
+  --square: var(--ps-surface-3);
+  aspect-ratio: 1;
+  background: var(--square);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.sq[data-bonus="T"] { --square: #b3363a; }
+.sq[data-bonus="D"] { --square: #f0b3b3; }
+.sq[data-bonus="t"] { --square: #20639b; }
+.sq[data-bonus="d"] { --square: #a9d3ec; }
+
+.sq > * {
+  inset: 0;
+  position: absolute;
+}
+
+.sq .mark {
+  align-items: center;
+  color: #1e2a33;
+  display: flex;
+  font-size: max(8px, 2cqw);
+  font-weight: 700;
+  justify-content: center;
+}
+
+.sq[data-bonus="T"] .mark,
+.sq[data-bonus="t"] .mark { color: #fff; }
+
+.sq .cell {
+  background: transparent;
+  border: 0;
+  border-radius: 2px;
+  box-shadow: none;
+  caret-color: transparent;
+  color: var(--tile-ink);
+  cursor: pointer;
+  font-family: var(--ps-font);
+  font-size: max(16px, 3.7cqw);
+  font-weight: 700;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  text-align: center;
+  text-transform: uppercase;
+  width: 100%;
+}
+
+.sq .cell::selection { background: transparent; color: var(--tile-ink); }
+.sq.is-blank .cell::selection { color: var(--blank-ink); }
+
+.sq.has-tile .cell { background: var(--tile); }
+.sq.is-blank .cell { color: var(--blank-ink); }
+
+/* Added since the last play. */
+.sq.is-added .cell { box-shadow: inset 0 0 0 2px var(--ps-accent); }
+
+.sq .cell:focus {
+  box-shadow: inset 0 0 0 3px var(--ps-accent);
+  outline: none;
+}
+
+.sq:not(.has-tile) .cell:focus { background: var(--ps-surface); }
+
+/* Which way the next letter goes. */
+.sq .cell:focus ~ .way {
+  color: var(--ps-ink);
+  display: flex;
+}
+
+.sq .way {
+  align-items: center;
+  display: none;
+  font-size: max(13px, 3cqw);
+  justify-content: center;
+  pointer-events: none;
+}
+
+.sq.has-tile .way { visibility: hidden; }
+
+/* The play picked in the list, before it's played. */
+.sq .ghost {
+  align-items: center;
+  background: var(--ps-accent-soft);
+  box-shadow: inset 0 0 0 2px var(--ps-accent);
+  color: var(--ps-accent-ink);
+  display: flex;
+  font-size: max(16px, 3.7cqw);
+  font-weight: 700;
+  justify-content: center;
+  pointer-events: none;
+  text-transform: uppercase;
+}
+
+.sq .ghost.is-blank {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sq .cell:focus ~ .ghost { display: none; }
+
+/* The points on a tile: only where there's room. */
+.sq .points {
+  color: var(--tile-ink);
+  display: none;
+  font-size: 1.7cqw;
+  font-weight: 700;
+  inset: auto 6% 3% auto;
+  line-height: 1;
+  pointer-events: none;
+}
+
+@container (min-width: 370px) {
+  .sq.has-tile .points { display: block; }
+  .sq.has-tile .cell { padding: 0 14% 6% 0; }
+}
+
+/* ---------- under the board ---------- */
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ps-space-2);
+  justify-content: center;
+  margin-top: var(--ps-space-3);
+}
+
+.added {
+  background: var(--ps-surface-2);
+  border-radius: var(--ps-radius);
+  margin-top: var(--ps-space-4);
+  padding: var(--ps-space-3);
+  text-align: center;
+}
+
+.added p { margin: 0; }
+
+.added[hidden],
+.order[hidden] { display: none; }
+
+#unknown {
+  margin: var(--ps-space-3) 0 0;
+  text-align: center;
+}
+
+/* ---------- the plays ---------- */
+
+.results { margin-top: var(--ps-space-5); }
+
+.total {
+  margin: 0 0 var(--ps-space-3);
+  text-align: center;
+}
+
+.total.is-waiting { color: var(--ps-muted); }
+
+.order {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ps-space-2);
+  justify-content: space-between;
+  margin-bottom: var(--ps-space-3);
+}
+
+.plays.ps-results > li { padding: 0; }
+
+.plays button {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--ps-ink);
+  cursor: pointer;
+  display: grid;
+  font: inherit;
+  gap: 0 var(--ps-space-3);
+  grid-template-columns: minmax(0, 1fr) auto;
+  height: auto;
+  justify-content: stretch;
+  min-height: 48px;
+  padding: 7px var(--ps-space-4);
+  text-align: left;
+  width: 100%;
+}
+
+.plays button:focus-visible { outline-offset: -2px; }
+
+.plays .word {
+  font-size: var(--ps-text-lg);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.plays .word .on-board { font-weight: 400; }
+.plays .word .is-blank { text-decoration: underline; text-underline-offset: 3px; }
+
+.plays .score {
+  text-align: right;
+  font-size: var(--ps-text-lg);
+  font-weight: 700;
+}
+
+.plays small {
+  color: var(--ps-muted);
+  font-size: var(--ps-text-sm);
+}
+
+.plays small:last-child { text-align: right; }
+
+.plays button[aria-pressed="true"] { background: var(--ps-accent-soft); }
+.plays button[aria-pressed="true"],
+.plays button[aria-pressed="true"] small { color: var(--ps-accent-ink); }
+
+@media (hover: hover) {
+  .plays button:not([aria-pressed="true"]):hover { background: var(--ps-surface-2); }
+}
+
+#more {
+  display: block;
+  margin: var(--ps-space-2) auto 0;
+}
+
+#more[hidden] { display: none; }
+
+.ps-details { margin-top: var(--ps-space-4); }
+
+/* ---------- tiles left, and words ---------- */
+
+.left {
+  display: grid;
+  gap: var(--ps-space-1) var(--ps-space-2);
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  list-style: none;
+  margin: 0 var(--ps-space-4) var(--ps-space-4);
+  padding: 0;
+}
+
+.left li {
+  background: var(--ps-surface-2);
+  border-radius: var(--ps-radius-sm);
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 9px;
+}
+
+.left li.is-none { color: var(--ps-muted); }
+.left li.is-over { background: var(--ps-danger-soft); color: var(--ps-danger); }
+
+.check {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ps-space-2);
+}
+
+.check label { flex: 1 0 100%; }
+
+.check input {
+  flex: 1;
+  min-width: 0;
+  text-transform: uppercase;
+}
+
+#verdict { min-height: 1.5em; }
+
+.list-title { margin: var(--ps-space-4) var(--ps-space-4) 0; }
+.list-tools { justify-content: flex-start; }
+
+@media (min-width: 960px) {
+  .results { margin-top: 0; }
+  .total { text-align: left; }
+
+  /* Short enough to see the whole board, with the rack above it and the buttons below. */
+  .board {
+    margin: 0 auto;
+    max-width: max(400px, calc(100dvh / var(--ps-zoom, 1) - 215px));
+  }
+}

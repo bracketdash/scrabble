@@ -1,0 +1,12 @@
+{
+  "name": "scrabble",
+  "private": true,
+  "description": "Set up a Scrabble board and your rack to see the best plays, what each one scores and which tiles are left.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "playset": "^1.1.2",
+    "playset-words": "^1.1.2"
+  }
+}
