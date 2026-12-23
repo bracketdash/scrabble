@@ -21,30 +21,12 @@
   const LETTER_X = [...BONUS].map((b) => (b === "t" ? 3 : b === "d" ? 2 : 1));
   const WORD_X = [...BONUS].map((b) => (b === "T" ? 3 : b === "D" ? 2 : 1));
 
-  // Words Scrabble has taken in since the ENABLE list was made, in the 1990s. Written from memory, not copied from a list.
-  const NEWER = ("da das ew fe fes gi gis ki kis oi ok po pos qi qis te tes za zas " +
-    "zen zuz emo emos pho phos pwn pwns vape vapes vaped vaping vlog vlogs wiki wikis bling blings " +
-    "blog blogs blogged blogger bloggers blogging email emails emailed emailing emoji emojis google googled googles googling " +
-    "ixnay judgy panini paninis qapik qapiks selfie selfies sriracha srirachas sudoku sudokus texted twerk twerked twerking twerks " +
-    "barista baristas bitcoin bitcoins bromance bromances chillax facepalm facepalms hashtag hashtags macchiato macchiatos mojito mojitos " +
-    "podcast podcasts qigong qigongs schmutz website websites yowza").split(" ");
-
   /* ---------- tidying what's typed or saved ---------- */
 
   /** A rack from typed text: letters, and ? (or a space, _ or *) for a blank; seven at most. */
   const cleanRack = (text) => String(text == null ? "" : text).toLowerCase().replace(/[\s_*]/g, "?").replace(/[^a-z?]/g, "").slice(0, RACK);
 
   const isBoard = (b) => typeof b === "string" && b.length === SQUARES && /^[a-zA-Z.]+$/.test(b);
-
-  /** The words in a text file: the first word on each line, so a list with meanings after the words works too. */
-  function wordsIn(text) {
-    const words = new Set();
-    for (const line of String(text).split(/[\r\n]+/)) {
-      const m = /^\s*"?([A-Za-z]{2,15})(?![A-Za-z'’-])/.exec(line.replace(/^\uFEFF/, ""));
-      if (m) words.add(m[1].toLowerCase());
-    }
-    return [...words].sort();
-  }
 
   /* ---------- the tiles ---------- */
 
@@ -281,7 +263,7 @@
   /** A square's name, the letter for its column and the number for its row: H8 is the middle. */
   const nameOf = (i) => A[i % N].toUpperCase() + (Math.floor(i / N) + 1);
 
-  const api = { N, SQUARES, CENTER, RACK, EMPTY, BLANK, LETTERS: A, POINTS, COUNTS, BONUS, NEWER, cleanRack, isBoard, wordsIn, unseen, rackAfter, keepValue, dictionary, wordsOn, place, readPlay, plays, byBalance, nameOf };
+  const api = { N, SQUARES, CENTER, RACK, EMPTY, BLANK, LETTERS: A, POINTS, COUNTS, BONUS, cleanRack, isBoard, unseen, rackAfter, keepValue, dictionary, wordsOn, place, readPlay, plays, byBalance, nameOf };
   if (typeof module === "object" && module.exports) module.exports = api;
   else window.Scrabble = api;
 })();

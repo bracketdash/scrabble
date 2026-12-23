@@ -46,7 +46,7 @@ section("the search finds exactly the plays the rules allow", () => {
     for (let turn = 0; turn < 6; turn++) {
       const rack = g === 0 && turn < 3 ? bag.splice(0, 5).join("") + "??" : bag.splice(0, 7).join("");
       // A smaller list keeps the plain way quick: every word up to 4 letters, and a few of the rest.
-      const words = W.list("enable").filter((w) => w.length < 4 || (w.length < 9 && rng() < 0.05)).concat(S.NEWER);
+      const words = W.list("enable").filter((w) => w.length < 4 || (w.length < 9 && rng() < 0.05)).concat(W.list("newer"));
       const small = S.dictionary([W.compileTrie(W.encodeTrie(words))], ["qi", "the"]);
       const mine = S.plays(board, rack, small), want = brute(board, rack, words, small);
       total += want.size; boards++;

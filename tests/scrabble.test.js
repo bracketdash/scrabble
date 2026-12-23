@@ -11,12 +11,12 @@ section("the set", () => {
   eq("100 tiles", S.COUNTS.reduce((a, b) => a + b, 0), 100);
   eq("187 points in all", S.COUNTS.reduce((a, n, i) => a + n * S.POINTS[i], 0), 187);
   eq("bonus squares: 8 triple word, 17 double word, 12 triple letter, 24 double letter", ["T", "D", "t", "d"].map((b) => [...S.BONUS].filter((x) => x === b).length), [8, 17, 12, 24]);
-  check("the newer words really are missing from ENABLE", S.NEWER.every((w) => !W.isWord(w)), S.NEWER.filter((w) => W.isWord(w)));
+  check("the newer words really are missing from ENABLE", W.list("newer").every((w) => !W.isWord(w)), W.list("newer").filter((w) => W.isWord(w)));
 });
 
 section("typing", () => {
   eq("racks", ["AbC", "a b*c?", "abcdefghij", "1é", null].map(S.cleanRack), ["abc", "a?b?c?", "abcdefg", "", ""]);
-  eq("word files", S.wordsIn("\uFEFFCAT\r\nDog an animal\n\nit's\na\nq2\n  emu\ncat\n\"owl\",x\n" + "a".repeat(16)), ["cat", "dog", "emu", "owl"]);
+  eq("word files", W.fromText("\uFEFFCAT\r\nDog an animal\n\nit's\na\nq2\n  emu\ncat\n\"owl\",x\n" + "a".repeat(16), { min: 2, max: 15 }), ["cat", "dog", "emu", "owl"]);
   eq("square names", [S.nameOf(112), S.nameOf(0), S.nameOf(224)], ["H8", "A1", "O15"]);
 });
 

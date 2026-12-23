@@ -3,7 +3,7 @@
   "use strict";
   const S = window.Scrabble, Words = Playset.words;
   const STORAGE_KEY = "scrabble", LIST_KEY = "scrabble-list";
-  const OWN = "scrabble-own", NEWER = "scrabble-newer", ALLOWED = "scrabble-allowed";
+  const OWN = "scrabble-own", ALLOWED = "scrabble-allowed";
   const HISTORY_LIMIT = 200, PAGE = 12;
   const BONUS = { T: ["3W", "triple word"], D: ["2W", "double word"], t: ["3L", "triple letter"], d: ["2L", "double letter"] };
 
@@ -49,12 +49,11 @@
 
   /* ---------- the word list ---------- */
 
-  Words.add(NEWER, S.NEWER);
   if (ownList && typeof ownList.packed === "string" && ownList.packed.startsWith("{") && ownList.count > 0) Words.add(OWN, ownList.packed);
   else ownList = null;
 
   function setWords() {
-    const lists = ownList ? [OWN] : ["enable", NEWER];
+    const lists = ownList ? [OWN] : ["enable", "newer"];
     const tries = lists.map((name) => Words.trie(name));
     const extra = allow.filter((w) => !tries.some((t) => t.has(w)));
     if (extra.length) {
@@ -463,7 +462,7 @@
     if (!file) return;
     note.textContent = "Reading the list…";
     try {
-      const words = S.wordsIn(await file.text());
+      const words = Words.fromText(await file.text(), { min: 2, max: 15 });
       if (words.length < 100) {
         note.textContent = "That file doesn't look like a word list. It should be plain text, with one word on each line.";
         return;

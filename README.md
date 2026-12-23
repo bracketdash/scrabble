@@ -34,7 +34,7 @@ The word list is held as a tree of letters. For each row and column, the search 
 
 ## Built with
 
-[Playset](https://bracketdash.github.io/playset/) draws the page: its stylesheet, the help window and the light / dark / system switch. Its utils plugin saves the game and its words plugin brings the ENABLE list. All of it loads from jsDelivr, so the folder is just the page, `app.js` (the page's code), `scrabble.js` (the scoring and the search) and `styles.css`. Open `index.html` straight from disk, or see it live.
+[Playset](https://bracketdash.github.io/playset/) draws the page: its stylesheet, the help window and the light / dark / system switch. Its utils plugin saves the game and [AnnaGram](https://bracketdash.github.io/anna-gram/), a word library that plugs into Playset, brings the ENABLE list and the newer words. All of it loads from jsDelivr, so the folder is just the page, `app.js` (the page's code), `scrabble.js` (the scoring and the search) and `styles.css`. Open `index.html` straight from disk, or see it live.
 
 Tests: `npm install`, then `npm test`. They check the scoring against plays worked out by hand, compare the search with a plain one that tries every word in every place, and play whole games to see that every score, word and tile adds up. `GAMES=60 node tests/games.test.js` plays more games.
 
