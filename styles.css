@@ -26,6 +26,7 @@
 
 .note { margin: var(--ps-space-2) 0 var(--ps-space-3); }
 .note:empty { margin: 0 0 var(--ps-space-3); }
+#rack-note { margin: var(--ps-space-2) 0 var(--ps-space-3); min-height: 1lh; } /* even empty, so the board stays put */
 
 /* ---------- the board ----------
    Sized by its own width (cqw), so it fits a phone and grows on a desktop. */
